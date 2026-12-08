@@ -6,9 +6,21 @@ import { z } from "zod";
 const prisma = new PrismaClient();
 const app = express();
 const port = Number(process.env.PORT || 4000);
-const corsOrigin = process.env.CORS_ORIGIN || "http://localhost:5173";
+const corsOriginEnv = process.env.CORS_ORIGIN || "http://localhost:5173,http://127.0.0.1:5173";
+const corsOrigins = corsOriginEnv.split(",").map((s) => s.trim()).filter(Boolean);
 
-app.use(cors({ origin: corsOrigin }));
+app.use(
+  cors({
+    origin(origin, cb) {
+      // allow same-origin tools / curl (no Origin) and listed frontends
+      if (!origin || corsOrigins.includes("*") || corsOrigins.includes(origin)) {
+        cb(null, true);
+        return;
+      }
+      cb(new Error(`CORS blocked for origin ${origin}`));
+    },
+  }),
+);
 app.use(express.json());
 
 app.get("/health", (_req, res) => {

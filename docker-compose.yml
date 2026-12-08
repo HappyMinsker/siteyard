@@ -21,7 +21,7 @@ services:
     environment:
       DATABASE_URL: postgresql://siteyard:siteyard@db:5432/siteyard?schema=public
       PORT: "4000"
-      CORS_ORIGIN: http://localhost:5173
+      CORS_ORIGIN: http://localhost:5173,http://127.0.0.1:5173
     ports:
       - "4000:4000"
     depends_on:
