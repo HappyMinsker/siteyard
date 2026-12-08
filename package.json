@@ -1,0 +1,19 @@
+{
+  "name": "siteyard-demo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Mini construction project desk — React/Vite + Node/TS + Prisma + Docker Compose (DaniiT demo)",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @siteyard/api & npm run dev -w @siteyard/web",
+    "dev:api": "npm run dev -w @siteyard/api",
+    "dev:web": "npm run dev -w @siteyard/web",
+    "build": "npm run build -w @siteyard/api && npm run build -w @siteyard/web",
+    "db:up": "docker compose up -d db",
+    "db:migrate": "npm run prisma:migrate -w @siteyard/api",
+    "db:seed": "npm run prisma:seed -w @siteyard/api"
+  }
+}
